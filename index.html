@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="brief-mode" content="grok">
 <!-- ▼置換: 参照ソース（cal は 6 のまま・ok は実際に読めたカレンダーの数・ev は今日の時刻つき予定の件数） -->
-<meta name="brief-sources" content="cal=6;ok=6;ev=7">
+<meta name="brief-sources" content="cal=6;ok=6;ev=3">
 <!-- ▲置換 -->
 <meta name="color-scheme" content="light dark">
-<title>モーニングブリーフ 2026-11-30</title>
+<title>モーニングブリーフ 2026-12-01</title>
 <!-- ▼置換: 日付（今日の YYYY-MM-DD・title と同じ日） -->
-<script type="application/json" id="tlx-data">{"date":"2026-11-30"}</script>
+<script type="application/json" id="tlx-data">{"date":"2026-12-01"}</script>
 <!-- ▲置換 -->
 <style>
 :root{ color-scheme:light dark;
@@ -116,7 +116,7 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <header>
 <p class="kicker">朝のブリーフ</p>
 <!-- ▼置換: 日付 -->
-<h1>11月30日<small>（月）</small></h1>
+<h1>12月1日<small>（火）</small></h1>
 <!-- ▲置換 -->
 <nav class="nav"><a class="nav-archive" href="archive/">これまでのブリーフ</a></nav>
 </header>
@@ -125,9 +125,9 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <h2>今日いちばん大事なこと</h2>
 <!-- ▼置換: 1〜3 項目 -->
 <ol>
-<li>保育園の一次申込希望順位変更の期限が今日17時まで</li>
-<li>午前中の会議2件とジム</li>
-<li>Gemini APIの確認</li>
+<li>出社と休暇の確認</li>
+<li>API廃止に伴う対応</li>
+<li>配送の受け取り</li>
 </ol>
 <!-- ▲置換 -->
 </section>
@@ -138,7 +138,7 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <div class="allday">
 <span class="lbl">終日</span>
 <!-- ▼置換: 終日の予定（無ければ div の中を空にする） -->
-<div class="cell"><span class="chip me">配送</span></div>
+<div class="cell"><span class="chip me">出社</span><span class="chip me">休暇</span><span class="chip me">配送</span><span class="chip me">配送</span></div>
 <div class="cell"></div>
 <!-- ▲置換 -->
 </div>
@@ -148,13 +148,9 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 </div>
 <!-- ▼置換: 自分のレーン -->
 <div class="lane me">
-<div class="ev long" style="--s:6;--e:13"><b>05:00–13:00</b><span class="nm">配送</span></div>
-<div class="ev long" style="--s:7;--e:9"><b>07:00–09:00</b><span class="nm">ジム</span></div>
-<div class="ev long" style="--s:9;--e:12"><b>09:00–12:00</b><span class="nm">配送</span></div>
-<div class="ev long" style="--s:10;--e:11;--c:0;--n:2"><b>10:00–11:00</b><span class="nm">会議</span></div>
-<div class="ev long" style="--s:10;--e:11;--c:1;--n:2"><b>10:00–11:00</b><span class="nm">会議</span></div>
-<div class="ev long" style="--s:15.5;--e:17"><b>15:30–17:00</b><span class="nm">スペース（ぺんこ）</span></div>
-<div class="ev long" style="--s:16;--e:17"><b>16:00–17:00</b><span class="nm">保育園 一次申込締切</span></div>
+<div class="ev long" style="--s:6;--e:13;--c:0;--n:3"><b>05:00–13:00</b><span class="nm">配送</span></div>
+<div class="ev long" style="--s:7;--e:9;--c:1;--n:3"><b>07:00–09:00</b><span class="nm">ジム</span></div>
+<div class="ev long" style="--s:9;--e:12;--c:2;--n:3"><b>09:00–12:00</b><span class="nm">配送</span></div>
 </div>
 <!-- ▲置換 -->
 <!-- ▼置換: Yuri のレーン -->
@@ -168,12 +164,10 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 
 <section class="card mail">
 <!-- ▼置換: 件数 -->
-<h2>要対応メール <span class="count">1</span></h2>
+<h2>要対応メール <span class="count">0</span></h2>
 <!-- ▲置換 -->
 <!-- ▼置換: メール（無ければ「ありません」の段落だけ） -->
-<ul class="list">
-<li><span class="tag">Netflix</span><span>ログインコードのご送付</span></li>
-</ul>
+<p class="none">ありません</p>
 <!-- ▲置換 -->
 </section>
 
@@ -183,14 +177,14 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <!-- ▲置換 -->
 <!-- ▼置換: タスク -->
 <ul class="list">
-<li><span class="tag">期日</span><span>Gemini 2.5 Pro廃止に伴うAPIリクエストの確認と更新</span></li>
+<li><span class="tag over">期限切れ</span><span>Gemini 2.5 Pro廃止に伴うAPIリクエストの確認と更新</span></li>
+<li><span class="tag">期日</span><span>Gemini 2.5 Flash廃止に伴うAPIリクエストの確認と移行対応</span></li>
+<li><span class="tag">期日</span><span>送付ファイルの展開・照合および設定の取り込み作業</span></li>
 <li><span class="tag due">04:00</span><span>応用情報過去問10</span></li>
 <li><span class="tag due">04:00</span><span>支援士過去問10</span></li>
-<li><span class="tag due">05:00</span><span>猫の飲水管理</span></li>
 <li><span class="tag due">05:00</span><span>血糖値（朝）</span></li>
 <li><span class="tag due">07:00</span><span>duolingo</span></li>
 <li><span class="tag due">09:00</span><span>ジム前/ ふくらはぎと脇腹→腸腰筋伸ばし→スレッドニードル+トライポッドローテーション→ キャットカウ→股関節回し→デッドバグ</span></li>
-<li><span class="tag due">16:00</span><span>杏ちゃんお風呂</span></li>
 </ul>
 <!-- ▲置換 -->
 </section>
@@ -198,7 +192,13 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <section class="card done">
 <h2>片付いたこと</h2>
 <!-- ▼置換: 片付いたこと（昨日 Todoist で完了したタスク・最大 5 件。無ければ「ありません」の段落だけ） -->
-<p class="none">ありません</p>
+<ul class="list">
+<li><span>猫トイレ掃除</span></li>
+<li><span>ジム後/腸腰筋伸ばし→背中筋膜ローラー→F4(お尻)→オープンザブック→床で胸筋開きひねり→ごめん寝→あぐら首倒しと回し</span></li>
+<li><span>ラットプルダウン50kg / 8→10→12</span></li>
+<li><span>ジム前/ ふくらはぎと脇腹→腸腰筋伸ばし→スレッドニードル+トライポッドローテーション→ キャットカウ→股関節回し→デッドバグ</span></li>
+<li><span>トイレ掃除</span></li>
+</ul>
 <p class="none">昨日の Even: 会話 0 件・視聴 0 分・外出 0 か所</p>
 <!-- ▲置換 -->
 </section>
