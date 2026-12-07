@@ -51,6 +51,12 @@ jobs:
 
       - name: SLI-1 / SLI-2
         shell: bash
+        env:
+          # MB-128: Workers の公開 URL（末尾 /）。repo に書かない（サブドメインを公開しない・PLAN-MB-128 §4）。
+          # 空の間は従来どおり Pages だけを見る。値を入れると Workers を一次、Pages を参考（警告だけ）にする。
+          # !!! vars ではなく secrets で受ける（R1）。step の env はログの見出しに出て、vars は伏せ字にならない。
+          #     secrets は値の一致で伏せ字になるが、host だけの部分文字列は伏せない＝URL や host を echo しないこと。
+          MB_WORKERS_URL: ${{ secrets.MB_WORKERS_URL }}
         run: |
           set -uo pipefail
           MAX_AGE_HOURS="${{ github.event.inputs.max_age_hours || '26' }}"
@@ -61,7 +67,12 @@ jobs:
             TAG="【テスト実行・実障害ではない】"
             echo "::notice::${TAG} 閾値を既定 26h ではなく ${MAX_AGE_HOURS}h に上書きして実行している（検知力の確認）。"
           fi
-          PAGES_URL="https://1000says.github.io/morning-brief-e149854be5/"
+          LEGACY_URL="https://1000says.github.io/morning-brief-e149854be5/"
+          PAGES_URL="$LEGACY_URL"; REF_URL=""
+          if [ -n "${MB_WORKERS_URL:-}" ]; then
+            PAGES_URL="${MB_WORKERS_URL%/}/"; REF_URL="$LEGACY_URL"
+          fi
+          echo "公開 URL: 一次=$( [ -n "$REF_URL" ] && echo Workers || echo Pages )${REF_URL:+・参考=Pages}"
           fail=0
 
           # ---------- SLI-1: repo 上の配信物の鮮度 ----------
@@ -104,8 +115,8 @@ jobs:
           fi
 
           # ---------- SLI-2: 公開実体が repo HEAD と一致するか ----------
-          # curl は 3 回まで再試行する（CDN の一時エラーで偽陽性を出さないため）
-          http=$(curl -sS -o live.html -w '%{http_code}' --retry 3 --retry-delay 5 --max-time 30 "$PAGES_URL" || echo 000)
+          # 3 回まで再試行（CDN の一時エラー対策）。stderr は捨てる（host 名をログへ出さない・MB-128）
+          http=$(curl -sS -o live.html -w '%{http_code}' --retry 3 --retry-delay 5 --max-time 30 "$PAGES_URL" 2>/dev/null || echo 000)
           if [ "$http" != "200" ]; then
             echo "::error::${TAG}SLI-2 公開 URL が HTTP $http を返した（期待 200）。Pages が配信できていない。"
             echo "| 配信一致 | 公開 URL が HTTP \`$http\` | 🔴 DOWN |" >> "$GITHUB_STEP_SUMMARY"
@@ -122,6 +133,7 @@ jobs:
               echo "| 配信一致 | repo = live \`${repo_sha:0:12}\` | 🟢 deployed |" >> "$GITHUB_STEP_SUMMARY"
             fi
           fi
+          # MB-128: 参考（旧 URL・Pages）の SLI-2・SLI-8 は sli-extra.sh の sliref が見る（警告だけ）。
 
 
           # ---------- SLI-3: 通知一致（MB-014） ----------
@@ -282,7 +294,7 @@ jobs:
             echo "| タイムライン / LINE 縮退 | 判定本体 **未配備** | 🔴 ゲート不在 |" >> "$GITHUB_STEP_SUMMARY"
             fail=1
           else
-            TAG="$TAG" B_YMD="${b_ymd:-}" bash .github/scripts/sli-extra.sh all || fail=1
+            TAG="$TAG" B_YMD="${b_ymd:-}" PAGES_URL="$PAGES_URL" SLI_REF_URL="$REF_URL" bash .github/scripts/sli-extra.sh all || fail=1
           fi
 
           if [ "$fail" = "1" ]; then

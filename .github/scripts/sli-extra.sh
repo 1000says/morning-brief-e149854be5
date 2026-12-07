@@ -16,6 +16,8 @@
 # 使い方: [TAG=...] [B_YMD=YYYY-MM-DD] bash .github/scripts/sli-extra.sh [sli5|sli6|sli7|all]
 #   TAG    … 「【テスト実行・実障害ではない】」等のラベル（staleness.yml が付ける）
 #   B_YMD  … SLI-3 が突合した最新ブリーフの日付。空なら SLI-5 の日付ずれ判定はスキップ。
+#   PAGES_URL   … SLI-8 の一次の公開 URL（staleness.yml が渡す。MB-128 以降は Workers になりうる）
+#   SLI_REF_URL … SLI-8 の参考 URL（MB-128 の二重公開の間の旧 URL）。空なら参考は見ない。警告だけ。
 # 終了コード: 0 = fail 無し / 1 = fail あり（呼び出し側が自分の fail へ畳む）。2 以上は本体の異常。
 #
 # `-e` は付けない。GitHub Actions の既定シェルは `-e` 付きだが、その下では grep の no-match（exit 1）
@@ -225,6 +227,34 @@ sli8() {
     echo "| 過去分 | 一覧あり | 🟢 |" >> "$GITHUB_STEP_SUMMARY"
   fi
   rm -f sli8.live sli8.json
+  if [ -n "${SLI_REF_URL:-}" ]; then sliref "${SLI_REF_URL%/}/"; fi
+}
+
+sliref() {
+  # ---------- SLI-2・SLI-8 の参考（MB-128 の二重公開）: 旧 URL（Pages）の当日の頁・共通部品・過去分 ----------
+  # 一次は PAGES_URL（MB_WORKERS_URL があれば Workers）。ここは比べるだけで **fail を立てない**（警告止まり）。
+  # 旧 URL を案内の頁へ替えた後（段 1 の 10）や Pages を外した後は不一致・404 になるのが正しい。
+  # staleness.yml の run: は 21,000 バイトの上限に近いので、ここに置く（D61・INV-C27b）。
+  local rb="$1" f code bad=""
+  code="$(curl -sS -o sliref.live -w '%{http_code}' --retry 3 --retry-delay 5 --max-time 30 "$rb" 2>/dev/null || echo 000)"
+  if [ "$code" != "200" ] || [ "$(git hash-object index.html)" != "$(git hash-object sliref.live)" ]; then bad="$bad index.html:$code"; fi
+  if grep -q 'href="assets/brief.css"' index.html 2>/dev/null; then
+    for f in assets/brief.css assets/brief.js; do
+      [ -f "$f" ] || continue
+      code="$(curl -sS -o sliref.live -w '%{http_code}' --retry 3 --retry-delay 5 --max-time 30 "${rb}${f}" 2>/dev/null || echo 000)"
+      if [ "$code" != "200" ] || [ "$(git hash-object "$f")" != "$(git hash-object sliref.live)" ]; then bad="$bad $f:$code"; fi
+    done
+  fi
+  code="$(curl -sS -o sliref.json -w '%{http_code}' --retry 3 --retry-delay 5 --max-time 30 "${rb}archive/index.json" 2>/dev/null || echo 000)"
+  [ "$code" = "200" ] || bad="$bad archive/index.json:$code"
+  rm -f sliref.live sliref.json
+  if [ -n "$bad" ]; then
+    echo "::warning::${TAG}SLI-2/8 参考: 旧 URL（Pages）で不一致・取得失敗（${bad# }）。一次の判定には影響しない。"
+    echo "| 当日・共通部品・過去分（参考・Pages） | ${bad# } | 🟡 参考 |" >> "$GITHUB_STEP_SUMMARY"
+  else
+    echo "SLI-REF ok"
+    echo "| 当日・共通部品・過去分（参考・Pages） | 一致 | 🟢 |" >> "$GITHUB_STEP_SUMMARY"
+  fi
 }
 
 case "${1:-all}" in
