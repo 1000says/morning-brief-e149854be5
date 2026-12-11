@@ -29,12 +29,15 @@ ALLOWED_TAGS = {
     "html", "head", "meta", "title", "style", "script", "body", "div", "header", "footer",
     "section", "h1", "h2", "p", "small", "b", "span", "ol", "ul", "li",
     "link", "nav", "a",  # MB-117: 共通部品の参照とナビ（値は下の ASSET_* と NAV_HREF で完全一致に縛る）
+    "details", "summary",  # MB-131 表示 v2: 片付いたこと・明日の予定の開閉スイッチ（中身は持たない）
 }
 ALLOWED_ATTRS = {"charset", "class", "content", "id", "name", "lang", "style", "type", "rel", "href", "src", "defer"}
 # MB-117（DEC-2026-10-12-brief-archive）: 同一オリジンの共通部品。Grok 版は「両方無い」か「ちょうど 1 本ずつ」だけを許す。
 ASSET_LINK = {"rel": "stylesheet", "href": "assets/brief.css"}
 ASSET_SCRIPT = {"src": "assets/brief.js", "defer": ""}
 NAV_HREF = "archive/"
+# MB-131 表示 v2: 節へ飛ぶナビ（<nav class="jump">）の頁内リンク。属性は href だけ・飛び先はこの 6 つだけ。
+JUMP_HREFS = {"#j-focus", "#j-sched", "#j-mail", "#j-tasks", "#j-done", "#j-tomorrow"}
 ROBOTS = "noindex, nofollow"
 # テンプレート・指示・実出力（2026-10-11）に現れるクラスの和。増やすときはテンプレートと同時に。
 ALLOWED_CLASSES = {
@@ -42,10 +45,12 @@ ALLOWED_CLASSES = {
     "grid", "hours", "kicker", "lane", "lane-name", "lanes-head", "lbl", "legend", "list",
     "tomorrow", "nm", "none", "page", "tag", "due", "over", "who", "empty", "sub",
     "sched", "mail", "tasks", "done", "nav", "nav-archive",
+    "fold", "jump", "now", "stats",  # MB-131 表示 v2（旧版のテンプレートも引き続き通る）
 }
 # テンプレートの <style> 本体の sha256（改行は LF にそろえる）。テンプレートの CSS を変えたらここも同時に直す。
 STYLE_SHA256 = {"3c829fc4a8c77ba47bcd4247ca18c86c532c6f906eb68bd6c534590f2b56da2d",  # 2026-10-10 版
-                "7106f01c84e4c17ba0ad9f22e9da05a6e8846b1723c3f0c792928c7828526ed8"}  # 2026-10-14 版（短い予定の見え方と吹き出し・MB-121）
+                "7106f01c84e4c17ba0ad9f22e9da05a6e8846b1723c3f0c792928c7828526ed8",  # 2026-10-14 版（短い予定の見え方と吹き出し・MB-121）
+                "8d6e8d5c253cd1464990a027050ccdc5d4c41fd2989981fefee0dc85f2f12e8c"}  # 2026-12-12 表示 v2（brief-v2/style.css・MB-131）
 ALLOWED_META_NAMES = {"viewport", "color-scheme", "brief-mode", "brief-sources", "robots"}
 STYLE_ATTR_RE = re.compile(r"^\s*(--[a-z]+\s*:\s*-?[0-9.]+\s*;?\s*)+$")
 # CSS・属性値に出てはいけない外部参照・実行の形（全モード共通）
@@ -261,7 +266,9 @@ def main(argv):
         bad.append("link")
     if len(ext) != 1:
         bad.append("script")
-    if len(w.anchors) != 1 or w.anchors[0] != {"class": "nav-archive", "href": NAV_HREF}:
+    jumps = [a for a in w.anchors if set(a) == {"href"} and a["href"] in JUMP_HREFS]
+    navs = [a for a in w.anchors if a not in jumps]
+    if len(jumps) != len({a["href"] for a in jumps}) or len(navs) != 1 or navs[0] != {"class": "nav-archive", "href": NAV_HREF}:
         bad.append("anchor")
     # 検索エンジンに載せない指定は必須（G2 P0③・旧版は全頁が持っていた）
     if [c for n, c in w.metas if n == "robots"] != [ROBOTS]:
