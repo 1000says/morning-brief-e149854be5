@@ -6,106 +6,160 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="brief-mode" content="grok">
 <!-- ▼置換: 参照ソース（cal は 6 のまま・ok は実際に読めたカレンダーの数・ev は今日の時刻つき予定の件数） -->
-<meta name="brief-sources" content="cal=6;ok=6;ev=2">
+<meta name="brief-sources" content="cal=6;ok=6;ev=1">
 <!-- ▲置換 -->
 <meta name="color-scheme" content="light dark">
-<title>モーニングブリーフ 2026-12-12</title>
+<title>モーニングブリーフ 2026-12-13</title>
 <!-- ▼置換: 日付（今日の YYYY-MM-DD・title と同じ日） -->
-<script type="application/json" id="tlx-data">{"date":"2026-12-12"}</script>
+<script type="application/json" id="tlx-data">{"date":"2026-12-13"}</script>
 <!-- ▲置換 -->
 <style>
 :root{ color-scheme:light dark;
-  --bg:#F6F5F1; --card:#FFFFFF; --ink:#22211D; --soft:#5F5D55; --mute:#6B685F; --grid:#D8D5CB;
+  --bg:#F6F5F1; --card:#FFFFFF; --ink:#22211D; --soft:#5F5D55; --mute:#6B685F; --grid:#C9C5B8;
   --line:#E3E1D9; --fine:#EFEDE7; --brand:#2F6B4F; --brand-soft:#E7F1EA;
   --me:#2F5E8C; --me-bg:#E6EEF7; --yu:#A0446A; --yu-bg:#F7E8EE; --both:#6B5A1E; --both-bg:#F5EFD9;
-  --warn:#9A3B2E; --h:44px;
+  --warn:#9A3B2E;
   --num:"SF Mono","Cascadia Mono",Consolas,ui-monospace,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#151513; --card:#1F1F1C; --ink:#ECEAE3; --soft:#B5B2A7; --mute:#8E8B81;
-    --line:#34332E; --fine:#2A2925; --grid:#3F3E38; --brand:#7CC49C; --brand-soft:#1E2C24;
+    --line:#34332E; --fine:#2A2925; --grid:#4A4943; --brand:#7CC49C; --brand-soft:#1E2C24;
     --me:#8DB8E6; --me-bg:#1C2A3A; --yu:#E79AB9; --yu-bg:#3A1F2B; --both:#E0C36A; --both-bg:#332B12;
     --warn:#F08A7A;
   }
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif;
   line-height:1.6;-webkit-font-smoothing:antialiased}
-.page{max-width:720px;margin:0 auto;padding:28px 16px 56px}
-header{margin:0 0 20px}
+.page{max-width:720px;margin:0 auto;padding:24px 16px 56px}
+header{margin:0 0 10px}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--brand);margin:0}
-h1{font-size:26px;line-height:1.3;margin:4px 0 0;letter-spacing:-.01em}
-h1 small{font-size:15px;font-weight:600;color:var(--soft);margin-left:6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin:0 0 16px}
-h2{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--soft);margin:0 0 12px;display:flex;align-items:center;gap:8px}
-h2 .count{font-family:var(--num);font-size:11px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 8px}
-.focus{background:var(--brand-soft);border-color:transparent}
+h1{font-size:30px;line-height:1.25;margin:2px 0 0;letter-spacing:-.01em}
+h1 small{font-size:16px;font-weight:600;color:var(--soft);margin-left:6px}
+/* 要約のチップ（生成側が数えた件数だけ） */
+.stats{grid-column:1 / -1;list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:480px){ header > .nav{order:1} }
+.stats li{font-size:13px;color:var(--soft);background:var(--fine);border:0;border-radius:999px;padding:3px 12px}
+.stats b{font-family:var(--num);font-size:15px;font-weight:700;color:var(--ink);margin:0 2px}
+/* 節へ飛ぶチップ（上に貼りつく・幅が足りなければナビの中だけ横に流す） */
+.jump{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  margin:0 -16px 14px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}
+.jump a::before{content:"";width:15px;height:15px;margin-right:5px;flex:none;background:currentColor;
+  -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.jump a{--ic:linear-gradient(transparent,transparent)}
+.jump a[href="#j-focus"]{--ic:var(--i-star,linear-gradient(transparent,transparent))}
+.jump a[href="#j-sched"]{--ic:var(--i-sched,linear-gradient(transparent,transparent))}
+.jump a[href="#j-mail"]{--ic:var(--i-mail,linear-gradient(transparent,transparent))}
+.jump a[href="#j-tasks"]{--ic:var(--i-tasks,linear-gradient(transparent,transparent))}
+.jump a[href="#j-done"]{--ic:var(--i-done,linear-gradient(transparent,transparent))}
+.jump a[href="#j-tomorrow"]{--ic:var(--i-tomorrow,linear-gradient(transparent,transparent))}
+/* 幅 480px 以下は横に流さず 6 列のタブにする（360px で右端のチップが半分切れて見えたため・2026-12-12）。
+   アイコンの下に短い語を置き、6 つ全部を 1 行に収める */
+@media (max-width:480px){
+  .jump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;overflow:visible;padding:6px 16px}
+  .jump a{flex-direction:column;justify-content:center;gap:2px;min-width:0;min-height:48px;padding:4px 2px;border-radius:12px;
+    font-size:11px;letter-spacing:-.02em;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+  .jump a::before{margin:0}
+}
+.jump a:hover{border-color:var(--brand)}
+.jump a:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.page > div[id]{scroll-margin-top:72px}
+/* カード */
+.card{--ic:linear-gradient(transparent,transparent);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin:0 0 14px}
+h2{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+h2 .count{font-family:var(--num);font-size:11px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+/* 今日いちばん大事なこと（ヒーロー） */
+.focus{background:var(--brand-soft);border:0;border-left:6px solid var(--brand);padding:18px 18px 16px}
 .focus h2{color:var(--brand)}
-.focus ol{margin:0;padding-left:1.3em;font-size:16px;font-weight:600}
-.focus li{margin:0 0 4px}
-/* スケジュールビュー（2 レーン） */
-.lanes-head{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;margin:0 0 8px}
-.lane-name{font-size:12px;font-weight:700;text-align:center;border-radius:6px;padding:3px 0}
+.focus ol{margin:0;padding-left:1.4em;font-size:17px;font-weight:600;line-height:1.5}
+.focus li{margin:0 0 6px}
+.focus li:first-child{font-size:20px;font-weight:700}
+.focus li:last-child{margin-bottom:0}
+/* スケジュール（縦タイムライン。左が時刻のレール、右が予定のカード） */
+.lanes-head{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.lanes-head > span:empty{display:none}
+.lane-name{font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px}
 .lane-name.me{color:var(--me);background:var(--me-bg)}
 .lane-name.yu{color:var(--yu);background:var(--yu-bg)}
-.allday{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;margin:0 0 10px}
-.allday .lbl{font-size:10.5px;color:var(--mute);text-align:right;padding-top:4px}
-.allday .cell{display:flex;flex-direction:column;gap:4px}
-.chip{font-size:12px;border-radius:6px;padding:3px 8px;border:1px solid var(--line)}
-.chip.me{border-left:3px solid var(--me)} .chip.yu{border-left:3px solid var(--yu)} .chip.both{background:var(--both-bg)}
-.grid{position:relative;display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;
-  /* 表示範囲は 6:00〜23:00 */ height:calc(17 * var(--h))}
-.hours{position:relative}
-.hours span{position:absolute;right:4px;font-family:var(--num);font-size:11px;color:var(--mute);
-  transform:translateY(-50%);top:calc((var(--t) - 6) * var(--h))}
-.lane{position:relative;border-left:1px solid var(--line);
-  background:repeating-linear-gradient(to bottom,var(--grid) 0 1px,transparent 1px var(--h))}
-/* 予定名を先・時刻を後に描く（カレンダーアプリと同じ）。30 分未満は 30 分の高さで描く。短い予定は 1 行で、時刻が入らなければ時刻を隠す */
-.ev{position:absolute;left:calc(3px + var(--c,0) * 100% / var(--n,1));width:calc(100% / var(--n,1) - 6px);top:calc((var(--s) - 6) * var(--h) + 1px);
-  height:calc((var(--e) - var(--s)) * var(--h) - 2px);min-height:calc(var(--h) / 2 - 2px);overflow:hidden;
-  display:flex;flex-direction:column;border-radius:6px;padding:3px 7px;font-size:12px;line-height:1.35;z-index:1}
-.ev .nm{order:-1;flex:none;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.ev b{font-family:var(--num);font-size:11px;font-weight:500;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev.short{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:5px;row-gap:99px;padding:1px 6px;line-height:1.3;white-space:nowrap}
-.ev.short .nm{display:block;flex:0 1 auto;min-width:0;text-overflow:ellipsis}
-.ev.short b{flex:none}
-.chip.both::before{content:"共 ";font-weight:700}
-.ev.both .nm::before{content:"共";font-size:10px;font-weight:700;margin-right:2px}
-/* 予定の吹き出し: タップ（共通の JS がある頁はクリックで .open）でその場で広げ、名前と時刻を全文出す */
-.ev{cursor:pointer}
-html:not(.ev-js) .ev:hover,.ev.open{z-index:5;height:auto;min-height:max(calc(var(--h) / 2 - 2px),calc((var(--e) - var(--s)) * var(--h) - 2px));
-  width:max-content;min-width:calc(100% / var(--n,1) - 6px);max-width:min(240px,calc(200% - 100% * var(--c,0) / var(--n,1) - 6px));
-  flex-direction:column;flex-wrap:nowrap;row-gap:1px;white-space:normal;padding:4px 8px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-html:not(.ev-js) .lane.yu .ev:hover,.lane.yu .ev.open{left:auto;right:calc(3px + (var(--n,1) - 1 - var(--c,0)) * 100% / var(--n,1));
-  max-width:min(240px,calc(200% - 100% * (var(--n,1) - 1 - var(--c,0)) / var(--n,1) - 6px))}
-html:not(.ev-js) .ev:hover .nm,.ev.open .nm{display:block;-webkit-line-clamp:none;overflow:visible;flex:none}
-html:not(.ev-js) .ev:hover b,.ev.open b{white-space:normal;overflow:visible}
-html:not(.ev-js) .lane.me .ev:hover,.lane.me .ev.open{box-shadow:0 0 0 1.5px var(--me),0 6px 18px rgba(0,0,0,.35)}
-html:not(.ev-js) .lane.yu .ev:hover,.lane.yu .ev.open{box-shadow:0 0 0 1.5px var(--yu),0 6px 18px rgba(0,0,0,.35)}
-html:not(.ev-js) .ev.both:hover,.ev.both.open{box-shadow:0 0 0 1.5px var(--both),0 6px 18px rgba(0,0,0,.35)}
-.ev.open.up{top:auto;bottom:calc((23 - max(var(--e),var(--s) + .5)) * var(--h) + 1px)}
-.lane.me .ev{background:var(--me-bg);color:var(--ink);border-left:3px solid var(--me)}
-.lane.yu .ev{background:var(--yu-bg);color:var(--ink);border-left:3px solid var(--yu)}
-.ev.both{background:var(--both-bg) !important;border-left-color:var(--both) !important}
-.empty{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute)}
-.legend{font-size:11px;color:var(--mute);margin:10px 0 0}
-/* リスト */
+.allday{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+.allday:not(:has(.chip)){display:none}
+.allday .lbl{font-size:11.5px;font-weight:700;color:var(--mute);margin-right:2px}
+.allday .cell{display:contents}
+.chip{max-width:100%;overflow-wrap:anywhere;font-size:13px;border-radius:6px;padding:4px 10px;border:1px solid var(--line);background:var(--card)}
+.chip.me{border-left:3px solid var(--me)} .chip.yu{border-left:3px solid var(--yu)}
+.chip.both{background:var(--both-bg);border-left-color:var(--both)}
+.chip.yu.both{display:none}
+.chip.yu::before{content:"Yuri ";font-size:11px;font-weight:700;color:var(--yu)}
+.chip.both::before{content:"共 ";font-size:11px;font-weight:700;color:var(--both)}
+.grid{position:relative;display:flex;flex-direction:column;gap:8px}
+.grid::before{content:"";position:absolute;left:55px;top:8px;bottom:8px;width:2px;border-radius:1px;background:var(--line)}
+.hours{display:none}
+.lane{display:contents}
+.lane.yu .ev.both{display:none}
+.ev{--pc:var(--me);--fl:var(--me-bg);order:var(--o,0);position:relative;display:grid;grid-template-columns:46px 1fr;column-gap:20px;align-items:start}
+.lane.yu .ev{--pc:var(--yu);--fl:var(--yu-bg)}
+.lane .ev.both{--pc:var(--both);--fl:var(--both-bg)}
+.ev::before{content:"";box-sizing:border-box;position:absolute;left:51px;top:14px;width:10px;height:10px;border-radius:50%;
+  background:var(--card);border:2px solid var(--pc);z-index:1}
+.ev b{font-family:var(--num);font-size:11.5px;font-weight:600;color:var(--soft);text-align:right;line-height:1.35;padding-top:10px;overflow-wrap:anywhere}
+.ev .nm{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-height:44px;padding:10px 12px;
+  border-radius:8px;background:var(--fl);border-left:3px solid var(--pc);font-size:14.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.ev.long .nm{min-height:clamp(44px,calc((var(--e) - var(--s)) * 26px),104px)}
+.ev .nm::after{content:"自分";flex:none;font-size:11px;font-weight:700;line-height:1.6;color:var(--pc);border:1px solid currentColor;border-radius:999px;padding:0 7px}
+.lane.yu .ev .nm::after{content:"Yuri"}
+.lane .ev.both .nm::after{content:"共"}
+.ev.now::before{background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.ev.now b{position:relative}
+.ev.now b::before{content:"いま";position:absolute;right:0;top:-9px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+  font-size:10.5px;font-weight:700;line-height:1.6;color:var(--card);background:var(--brand);border-radius:999px;padding:0 6px}
+.ev.now .nm{box-shadow:0 0 0 2px var(--brand)}
+.empty{order:-1;font-size:13px;color:var(--mute);padding:2px 0 2px 66px}
+.grid:has(.ev) .empty,.lane.yu .empty{display:none}
+.grid:not(:has(.ev))::before,.sched:not(:has(.ev)) :is(.lanes-head,.legend){display:none}
+.grid:not(:has(.ev)) .empty{padding-left:0}
+.grid .ldr{display:none}
+.grid .ev.stub{visibility:visible}
+.legend{font-size:11.5px;color:var(--mute);margin:12px 0 0}
+/* 一覧（メール・タスク・片付いたこと・明日） */
 ul.list{list-style:none;margin:0;padding:0}
-ul.list li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--fine);font-size:14.5px}
+ul.list li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--fine);font-size:15px;line-height:1.5}
 ul.list li:first-child{border-top:0;padding-top:0}
-.tag{flex:none;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;background:var(--fine);color:var(--soft)}
+ul.list li > span:last-child{flex:1 1 12em;min-width:0;overflow-wrap:anywhere}
+.tag{flex:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--fine);color:var(--soft)}
 .tag.due{background:var(--brand-soft);color:var(--brand)}
 .tag.over{color:var(--warn);background:transparent;border:1px solid var(--warn)}
-.sub{color:var(--mute);font-size:12.5px}
-.none{color:var(--mute);font-size:14px;margin:0}
-.tomorrow li .who{flex:none;font-size:11px;font-weight:700}
+.sub{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:1px}
+.tasks ul.list li::before{content:"";flex:none;align-self:flex-start;width:18px;height:18px;margin-top:3px;border:2px solid var(--mute);border-radius:5px}
+.tomorrow li .who{flex:none;font-size:11.5px;font-weight:700}
 .who.me{color:var(--me)} .who.yu{color:var(--yu)}
+.none{color:var(--mute);font-size:14px;margin:0}
+/* 中身の無い節は見出しと「ありません」の 1 行に詰める */
+.card:has(> .none){display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 16px}
+.card:has(> .none) > h2{margin:0}
+/* 折りたたみ（片付いたこと・明日の予定）。details は中身の無いスイッチで、見出しの行全体に重ねて置く。
+   一覧は details の外（兄弟）に置き、閉じている間だけ隠す（中継が details の中の文字を読まないため） */
+section.done,section.tomorrow{position:relative}
+.card:has(> .fold:not([open])) > h2{margin:0}
+.fold > summary{position:absolute;top:0;left:0;right:0;height:56px;min-height:44px;list-style:none;cursor:pointer;border-radius:14px;
+  display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 18px;font-size:0;font-weight:600;color:var(--soft)}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary::before{content:"開く";font-size:12px}
+.fold[open] > summary::before{content:"閉じる"}
+.fold > summary::after{content:"";flex:none;width:9px;height:9px;margin-bottom:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.fold[open] > summary::after{transform:rotate(-135deg);margin:4px 0 0}
+.fold:not([open]) > summary{height:100%}
+.fold:not([open]) ~ ul.list{display:none}
+.card:has(> .none) > .fold{display:none}
 footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
-@media (max-width:420px){ :root{--h:40px} h1{font-size:23px}
-  .lanes-head,.allday,.grid{grid-template-columns:38px 1fr 1fr;gap:4px}
-  .ev{padding:3px 5px;border-left-width:2px !important} }
+@media (max-width:420px){ h1{font-size:26px} .card{padding:14px 14px 12px} .focus{padding:16px 14px 14px} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} details > summary::after{transition:none} }
+@media print{ .jump,.fold{display:none} .fold ~ ul.list{display:block} }
 </style>
 <link rel="stylesheet" href="assets/brief.css">
 <script src="assets/brief.js" defer></script>
@@ -116,39 +170,42 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <header>
 <p class="kicker">朝のブリーフ</p>
 <!-- ▼置換: 日付 -->
-<h1>12月12日<small>（土）</small></h1>
+<h1>12月13日<small>（日）</small></h1>
 <!-- ▲置換 -->
 <nav class="nav"><a class="nav-archive" href="archive/">これまでのブリーフ</a></nav>
+<!-- ▼置換: 要約（今日の時刻つき予定・タスク・要対応メールの件数） -->
+<ul class="stats"><li>予定 <b>1</b>件</li><li>タスク <b>8</b>件</li><li>要対応 <b>0</b>件</li></ul>
+<!-- ▲置換 -->
 </header>
 
+<nav class="jump"><a href="#j-focus">大事</a><a href="#j-sched">予定</a><a href="#j-mail">メール</a><a href="#j-tasks">タスク</a><a href="#j-done">片付いた</a><a href="#j-tomorrow">明日</a></nav>
+
+<div id="j-focus"></div>
 <section class="card focus">
 <h2>今日いちばん大事なこと</h2>
 <!-- ▼置換: 1〜3 項目 -->
 <ol>
-<li>育休中。ジムと配送の確認</li>
-<li>11月分請求金額の確認</li>
+<li>育休中のルーチン（ジム・家事）をこなす</li>
+<li>食材を使い切る</li>
 </ol>
 <!-- ▲置換 -->
 </section>
 
+<div id="j-sched"></div>
 <section class="card sched">
 <h2>今日のスケジュール</h2>
 <div class="lanes-head"><span></span><span class="lane-name me">自分</span><span class="lane-name yu">Yuri</span></div>
 <div class="allday">
 <span class="lbl">終日</span>
 <!-- ▼置換: 終日の予定（無ければ div の中を空にする） -->
-<div class="cell"><span class="chip me">育休</span><span class="chip me">配送</span></div>
+<div class="cell"><span class="chip me">育休</span></div>
 <div class="cell"></div>
 <!-- ▲置換 -->
 </div>
 <div class="grid">
-<div class="hours">
-<span style="--t:6">6:00</span><span style="--t:8">8:00</span><span style="--t:10">10:00</span><span style="--t:12">12:00</span><span style="--t:14">14:00</span><span style="--t:16">16:00</span><span style="--t:18">18:00</span><span style="--t:20">20:00</span><span style="--t:22">22:00</span>
-</div>
 <!-- ▼置換: 自分のレーン -->
 <div class="lane me">
-<div class="ev long" style="--s:7;--e:9"><b>07:00–09:00</b><span class="nm">ジム</span></div>
-<div class="ev long" style="--s:6;--e:13"><b>05:00–13:00</b><span class="nm">配送</span></div>
+<div class="ev long now" style="--s:7;--e:9;--o:420"><b>07:00–09:00</b><span class="nm">ジム</span></div>
 </div>
 <!-- ▲置換 -->
 <!-- ▼置換: Yuri のレーン -->
@@ -160,49 +217,64 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <p class="legend">「共」＝2 人に関わる予定（ファミリー）</p>
 </section>
 
+<div id="j-mail"></div>
 <section class="card mail">
 <!-- ▼置換: 件数 -->
 <h2>要対応メール <span class="count">0</span></h2>
 <!-- ▲置換 -->
 <!-- ▼置換: メール（無ければ「ありません」の段落だけ） -->
 <p class="none">ありません</p>
+<p class="none">LINE: 未返信 7 件・ミュート推奨 0 件・タスク候補 0 件・予定候補 0 件</p>
 <!-- ▲置換 -->
 </section>
 
+<div id="j-tasks"></div>
 <section class="card tasks">
 <!-- ▼置換: 件数 -->
-<h2>タスク <span class="count">6</span></h2>
+<h2>タスク <span class="count">8</span></h2>
 <!-- ▲置換 -->
 <!-- ▼置換: タスク -->
 <ul class="list">
-<li><span class="tag">期日</span><span>11月分請求金額の確認</span></li>
-<li><span class="tag due">15:00</span><span>杏 体重測定</span></li>
+<li><span class="tag due">04:00</span><span>応用情報過去問10</span></li>
+<li><span class="tag due">04:00</span><span>支援士過去問10</span></li>
 <li><span class="tag due">05:00</span><span>血糖値（朝）</span></li>
-<li><span class="tag due">07:00</span><span>duolingo</span></li>
-<li><span class="tag">期日</span><span>ズッキーニを使い切る</span></li>
-<li><span class="tag">期日</span><span>馬肉を使い切る</span></li>
+<li><span class="tag due">05:00</span><span>猫の飲水管理</span></li>
+<li><span class="tag due">06:00</span><span>製氷機洗浄</span></li>
+<li><span class="tag due">06:00</span><span>シンクとコンロ丸洗い</span></li>
+<li><span class="tag due">09:00</span><span>ジム前ストレッチ</span></li>
+<li><span class="tag due">16:00</span><span>杏ちゃんお風呂</span></li>
 </ul>
 <!-- ▲置換 -->
 </section>
 
+<div id="j-done"></div>
 <section class="card done">
-<h2>片付いたこと</h2>
+<!-- ▼置換: 件数（下の一覧の行の数） -->
+<h2>片付いたこと <span class="count">5</span></h2>
+<!-- ▲置換 -->
+<details class="fold"><summary>片付いたこと</summary></details>
 <!-- ▼置換: 片付いたこと（昨日 Todoist で完了したタスク・最大 5 件。無ければ「ありません」の段落だけ） -->
 <ul class="list">
-<li><span>コープの注文を完了する</span></li>
-<li><span>ヤマト運輸の受取場所の再設定</span></li>
-<li><span>トレビスを使い切る</span></li>
-<li><span>あじを使い切る</span></li>
-<li><span>ズッキーニのフリッタータ</span></li>
+<li><span>サーキュレーターの電池交換</span></li>
+<li><span>鶏肉を使い切る</span></li>
+<li><span>ズッキーニを使い切る</span></li>
+<li><span>ヤマト運輸の受取場所を再設定する</span></li>
+<li><span>不在連絡に伴う再配達の依頼</span></li>
 </ul>
+<p class="none">昨日の Even: 会話 0 件・視聴 0 分・外出 0 か所</p>
 <!-- ▲置換 -->
 </section>
 
+<div id="j-tomorrow"></div>
 <section class="card tomorrow">
-<h2>明日の予定</h2>
+<!-- ▼置換: 件数（下の一覧の行の数） -->
+<h2>明日の予定 <span class="count">2</span></h2>
+<!-- ▲置換 -->
+<details class="fold"><summary>明日の予定</summary></details>
 <!-- ▼置換: 明日の予定 -->
 <ul class="list tomorrow">
 <li><span class="who me">自分</span><span class="tag">07:00</span><span>ジム</span></li>
+<li><span class="who me">自分</span><span class="tag">08:00</span><span>宅配</span></li>
 </ul>
 <!-- ▲置換 -->
 </section>
