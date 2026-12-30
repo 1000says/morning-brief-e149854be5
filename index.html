@@ -6,12 +6,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="brief-mode" content="grok">
 <!-- ▼置換: 参照ソース（cal は 6 のまま・ok は実際に読めたカレンダーの数・ev は今日の時刻つき予定の件数） -->
-<meta name="brief-sources" content="cal=6;ok=6;ev=1">
+<meta name="brief-sources" content="cal=6;ok=6;ev=6">
 <!-- ▲置換 -->
 <meta name="color-scheme" content="light dark">
-<title>モーニングブリーフ 2026-12-30</title>
+<title>モーニングブリーフ 2026-12-31</title>
 <!-- ▼置換: 日付（今日の YYYY-MM-DD・title と同じ日） -->
-<script type="application/json" id="tlx-data">{"date":"2026-12-30"}</script>
+<script type="application/json" id="tlx-data">{"date":"2026-12-31"}</script>
 <!-- ▲置換 -->
 <style>
 :root{ color-scheme:light dark;
@@ -170,11 +170,11 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <header>
 <p class="kicker">朝のブリーフ</p>
 <!-- ▼置換: 日付 -->
-<h1>12月30日<small>（水）</small></h1>
+<h1>12月31日<small>（木）</small></h1>
 <!-- ▲置換 -->
 <nav class="nav"><a class="nav-archive" href="archive/">これまでのブリーフ</a></nav>
 <!-- ▼置換: 要約（今日の時刻つき予定・タスク・要対応メールの件数） -->
-<ul class="stats"><li>予定 <b>1</b>件</li><li>タスク <b>8</b>件</li><li>要対応 <b>0</b>件</li></ul>
+<ul class="stats"><li>予定 <b>6</b>件</li><li>タスク <b>8</b>件</li><li>要対応 <b>2</b>件</li></ul>
 <!-- ▲置換 -->
 </header>
 
@@ -185,9 +185,8 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <h2>今日いちばん大事なこと</h2>
 <!-- ▼置換: 1〜3 項目 -->
 <ol>
-<li>育休中にジムと配送の受取を済ませる</li>
-<li>期限の野菜を使い切る</li>
-<li>日常の健康チェックとタスクを進める</li>
+<li>大晦日の育休中におせちを受け取る</li>
+<li>メルカリの居住地国届出を完了する</li>
 </ol>
 <!-- ▲置換 -->
 </section>
@@ -199,19 +198,23 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <div class="allday">
 <span class="lbl">終日</span>
 <!-- ▼置換: 終日の予定（無ければ div の中を空にする） -->
-<div class="cell"><span class="chip me">育休</span><span class="chip me">配送（まな板削りほか）</span></div>
+<div class="cell"><span class="chip me">大晦日</span><span class="chip me">育休</span><span class="chip me">配送</span></div>
 <div class="cell"></div>
 <!-- ▲置換 -->
 </div>
 <div class="grid">
 <!-- ▼置換: 自分のレーン -->
 <div class="lane me">
-<div class="ev long now" style="--s:7;--e:9;--o:420"><b>07:00–09:00</b><span class="nm">ジム</span></div>
+<div class="ev long now" style="--s:6;--e:13;--o:300;--c:0;--n:3"><b>05:00–13:00</b><span class="nm">Amazon配送</span></div>
+<div class="ev long" style="--s:7;--e:9;--o:420;--c:1;--n:3"><b>07:00–09:00</b><span class="nm">ジム</span></div>
+<div class="ev long" style="--s:8;--e:12;--o:480;--c:2;--n:3"><b>08:00–12:00</b><span class="nm">野菜配送</span></div>
+<div class="ev long" style="--s:12;--e:15;--o:720"><b>12:00–15:00</b><span class="nm">おせち受取</span></div>
+<div class="ev short" style="--s:15;--e:16;--o:900"><b>15:00–16:00</b><span class="nm">コープ配達</span></div>
 </div>
 <!-- ▲置換 -->
 <!-- ▼置換: Yuri のレーン -->
 <div class="lane yu">
-<div class="empty">予定なし</div>
+<div class="ev long" style="--s:16;--e:18;--o:960"><b>16:00–18:00</b><span class="nm">荷物</span></div>
 </div>
 <!-- ▲置換 -->
 </div>
@@ -221,10 +224,13 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <div id="j-mail"></div>
 <section class="card mail">
 <!-- ▼置換: 件数 -->
-<h2>要対応メール <span class="count">0</span></h2>
+<h2>要対応メール <span class="count">2</span></h2>
 <!-- ▲置換 -->
 <!-- ▼置換: メール（無ければ「ありません」の段落だけ） -->
-<p class="none">ありません</p>
+<ul class="list">
+<li><span class="tag">GitHub</span><span>CI ワークフロー失敗のお知らせ</span></li>
+<li><span class="tag">Fantia</span><span>ユメソラID統合日程変更のお知らせ</span></li>
+</ul>
 <!-- ▲置換 -->
 </section>
 
@@ -235,14 +241,14 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <!-- ▲置換 -->
 <!-- ▼置換: タスク -->
 <ul class="list">
-<li><span class="tag over">期限切れ</span><span>爪切り</span></li>
-<li><span class="tag over">期限切れ</span><span>猫の爪切り</span></li>
+<li><span class="tag">期日</span><span>メルカリで税務上の居住地国の届出を行う</span></li>
+<li><span class="tag due">04:00</span><span>応用情報過去問10</span></li>
+<li><span class="tag due">04:00</span><span>支援士過去問10</span></li>
 <li><span class="tag due">05:00</span><span>血糖値（朝）</span></li>
 <li><span class="tag due">07:00</span><span>duolingo</span></li>
-<li><span class="tag due">09:00</span><span>ジム前のストレッチ</span></li>
-<li><span class="tag due">13:00</span><span>空気清浄機のフィルター掃除</span></li>
-<li><span class="tag due">16:00</span><span>杏ちゃんお風呂</span></li>
+<li><span class="tag due">09:00</span><span>たけのこを使い切る</span></li>
 <li><span class="tag due">09:00</span><span>なめこを使い切る</span></li>
+<li><span class="tag due">09:00</span><span>セロリを使い切る</span></li>
 </ul>
 <!-- ▲置換 -->
 </section>
@@ -256,10 +262,10 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <!-- ▼置換: 片付いたこと（昨日 Todoist で完了したタスク・最大 5 件。無ければ「ありません」の段落だけ） -->
 <ul class="list">
 <li><span>ヤマト運輸の受取場所の再設定</span></li>
-<li><span>春菊を使い切る</span></li>
-<li><span>コズレのパスワード再設定手続き</span></li>
-<li><span>納豆を使い切る</span></li>
-<li><span>牛乳を使い切る</span></li>
+<li><span>美容TikTok検証用の新規アカウント作成に使うメールアドレス・電話番号を用意する</span></li>
+<li><span>ブロッコリーを使い切る</span></li>
+<li><span>PayPay残高の確認・チャージ</span></li>
+<li><span>もやしを使い切る</span></li>
 </ul>
 <!-- ▲置換 -->
 </section>
@@ -273,8 +279,8 @@ footer{font-size:11px;color:var(--mute);text-align:center;margin-top:24px}
 <!-- ▼置換: 明日の予定 -->
 <ul class="list tomorrow">
 <li><span class="who me">自分</span><span class="tag">07:00</span><span>ジム</span></li>
-<li><span class="who me">自分</span><span class="tag">12:00</span><span>おせち受取</span></li>
-<li><span class="who me">自分</span><span class="tag">15:00</span><span>コープ配達</span></li>
+<li><span class="who me">自分</span><span class="tag">21:00</span><span>コープ注文締切</span></li>
+<li><span class="who me">自分</span><span class="tag">終日</span><span>元日</span></li>
 </ul>
 <!-- ▲置換 -->
 </section>
